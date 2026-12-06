@@ -1,11 +1,19 @@
-# SingWithMe 🎤🎛️
+<p align="center">
+  <img src="app/shared/src/commonMain/composeResources/drawable/app_icon.png" width="110" alt="SingWithMe Logo" />
+</p>
 
-> **A complete, zero-barrier Live Performance Microphone & Full-Control Digital Audio Workstation (DAW) built with Kotlin Multiplatform & Compose Multiplatform — 100% Free, All in One Place.**
+<h1 align="center">SingWithMe</h1>
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.12.2-4285F4?logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Targets](https://img.shields.io/badge/Targets-Android%20%7C%20iOS%20%7C%20Desktop%20%7C%20Web%20%7C%20Ktor%20Server-00E5FF)](#cross-platform-targets--kotlin-multiplatform-architecture)
-[![License](https://img.shields.io/badge/License-Apache%202.0-39FF14)](LICENSE)
+<p align="center">
+  <strong>A complete, zero-barrier Live Performance Microphone &amp; Full-Control Digital Audio Workstation (DAW) built with Kotlin Multiplatform &amp; Compose Multiplatform — 100% Free, All in One Place.</strong>
+</p>
+
+<p align="center">
+  <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" /></a>
+  <a href="https://www.jetbrains.com/compose-multiplatform/"><img src="https://img.shields.io/badge/Compose%20Multiplatform-1.12.2-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose Multiplatform" /></a>
+  <a href="#cross-platform-targets--kotlin-multiplatform-architecture"><img src="https://img.shields.io/badge/Targets-Android%20%7C%20iOS%20%7C%20Desktop%20%7C%20Web%20%7C%20Ktor%20Server-00E5FF" alt="Targets" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-39FF14" alt="License" /></a>
+</p>
 
 ---
 
