@@ -1,8 +1,10 @@
 package com.example.singwithme.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,8 +34,7 @@ import androidx.compose.ui.unit.sp
 data class FaqItem(
     val question: String,
     val answer: String,
-    val category: String,
-    val icon: String
+    val category: String
 )
 
 @Composable
@@ -48,44 +49,39 @@ fun FaqScreen(
         listOf(
             FaqItem(
                 category = "AUDIO LATENCY & MONITORING",
-                icon = "⚡",
                 question = "How do I achieve ultra-low (<5ms) monitoring latency?",
-                answer = "Use wired headphones (3.5mm jack or USB-C DAC interface). Bluetooth audio has an inherent hardware compression latency (40-150ms). For real-time live singing feedback without delay, connect wired headphones or an external audio interface and select the 'Ultra-Low (64 samples / 1.3ms)' buffer size in Settings."
+                answer = "Use wired headphones via a 3.5mm jack or a USB-C DAC audio interface. Bluetooth audio introduces inherent codec compression latency (40–150ms). For real-time vocal monitoring without audible delay, connect a wired headset or external audio interface and select the 'Ultra-Low (64 samples / 1.3ms)' buffer size in Settings."
             ),
             FaqItem(
                 category = "HARDWARE AEC",
-                icon = "🛡️",
-                question = "What is Hardware AEC and why is it on by default?",
-                answer = "Hardware Acoustic Echo Cancellation (AEC) uses your device's built-in digital signal processor to cancel out speaker audio bleeding into the microphone. It prevents acoustic feedback howl and howling loops. SingWithMe keeps AEC on by default for safety, but you can toggle it in Settings if using isolated closed-back studio monitors."
+                question = "What is Hardware AEC and why is it enabled by default?",
+                answer = "Hardware Acoustic Echo Cancellation (AEC) uses your device's built-in DSP to suppress speaker output bleeding back into the microphone, preventing acoustic feedback and howling loops. SingWithMe enables AEC by default as a safety safeguard, and you can toggle it in Settings when working with isolated closed-back studio headphones."
             ),
             FaqItem(
                 category = "STORAGE & RECORDINGS",
-                icon = "💾",
-                question = "Where are my recordings saved and what format is used?",
-                answer = "All takes are saved as studio-grade 16-bit 48kHz uncompressed canonical PCM WAV files. On Android, they are saved directly into your device's Music/SingWithMe directory and immediately indexed in your media player. On Desktop, they are saved to ~/Music/SingWithMe. You can customize the storage directory anytime in Settings."
+                question = "Where are my recordings saved and what audio format is used?",
+                answer = "All vocal takes are exported as studio-grade 16-bit 48kHz uncompressed PCM WAV files. On Android, recordings are stored in Music/SingWithMe and indexed in your media library. On Desktop, files are saved to ~/Music/SingWithMe. You can configure a custom storage path anytime in Settings."
             ),
             FaqItem(
                 category = "AUTOTUNE & SCALES",
-                icon = "🎛️",
-                question = "How do I set the key and scale for accurate pitch correction?",
-                answer = "In the Studio tab, look at the Auto-Tune rack. Select the root key (e.g., C, D#, G) and scale (Major, Minor, Pentatonic, or Chromatic) of the track you are singing. Adjust 'Amount' for subtle pitch assistance (40-60%) or crank it to 100% with high speed for modern robotic pop/trap vocal effects."
+                question = "How do I configure key and scale for accurate pitch correction?",
+                answer = "In the Studio tab, open the Auto-Tune rack and select the root key (such as C, D#, or G) and musical scale (Major, Minor, Pentatonic, or Chromatic) matching your backing track. Set 'Amount' between 40% and 60% for natural pitch stabilization, or raise it toward 100% with a fast retune speed for modern hard-tuned vocal effects."
             ),
             FaqItem(
                 category = "TRAINER & RIYAAZ",
-                icon = "🎯",
-                question = "How does the pitch monitor track my voice?",
-                answer = "The Trainer screen runs an ultra-precise YIN pitch detection algorithm in real time. As you sing into the microphone, a glowing dot moves vertically according to your fundamental pitch in Hz/MIDI and leaves a trail. Match the moving dot inside the glowing note blocks to achieve 100% accuracy score!"
+                question = "How does the pitch monitor analyze my voice?",
+                answer = "The Trainer module runs a real-time YIN pitch detection algorithm on your vocal input. As you sing, the pitch indicator tracks your fundamental frequency in Hz and MIDI notes, leaving a visual contour trail. Keep the indicator aligned inside the target note blocks to maximize pitch accuracy."
             ),
             FaqItem(
                 category = "HARD-LOCK PROTECTION",
-                icon = "🔒",
-                question = "Why does the mic say 'HARD-LOCKED: CONNECT HEADPHONES'?",
-                answer = "To protect your hearing and prevent destructive feedback shrieking, SingWithMe automatically locks the live microphone when the built-in phone speakers are active. Connect headphones, Bluetooth earphones, or an auxiliary cable, or enable 'Force Wired Mode' in Settings to unlock the mic."
+                question = "Why does the microphone display 'HARD-LOCKED: CONNECT HEADPHONES'?",
+                answer = "To protect your hearing and prevent destructive acoustic feedback, SingWithMe automatically locks live microphone monitoring when built-in device speakers are active. Connect wired headphones, earphones, or an auxiliary output cable, or enable 'Force Wired Mode' in Settings to override the lock."
             )
         )
     }
 
     var expandedIndices by remember { mutableStateOf(setOf(0, 1)) }
+    val allExpanded = expandedIndices.size == faqList.size
 
     Column(
         modifier = modifier
@@ -97,7 +93,7 @@ fun FaqScreen(
         StudioResponsiveHeaderRow(
             leading = {
                 StudioButton(
-                    text = "← BACK TO SETTINGS",
+                    text = "BACK TO SETTINGS",
                     onClick = onNavigateBack,
                     size = StudioButtonSize.MD,
                     variant = StudioButtonVariant.OUTLINE,
@@ -106,7 +102,7 @@ fun FaqScreen(
             },
             trailing = {
                 StudioButton(
-                    text = "✉️ CONTACT US",
+                    text = "CONTACT US",
                     onClick = onNavigateToContact,
                     size = StudioButtonSize.MD,
                     variant = StudioButtonVariant.PRIMARY,
@@ -118,18 +114,33 @@ fun FaqScreen(
 
         // --- Screen Banner ---
         StudioCard(padding = StudioTokens.SpaceLG) {
-            Text(
-                text = "FREQUENTLY ASKED QUESTIONS",
-                color = colors.accentPrimary,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace
+            StudioResponsiveHeaderRow(
+                leading = {
+                    Text(
+                        text = "FREQUENTLY ASKED QUESTIONS",
+                        color = colors.accentPrimary,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Monospace,
+                        letterSpacing = 0.6.sp
+                    )
+                },
+                trailing = {
+                    StudioButton(
+                        text = if (allExpanded) "COLLAPSE ALL" else "EXPAND ALL",
+                        onClick = {
+                            expandedIndices = if (allExpanded) emptySet() else faqList.indices.toSet()
+                        },
+                        size = StudioButtonSize.SM,
+                        variant = StudioButtonVariant.SUBTLE
+                    )
+                }
             )
             Text(
-                text = "Everything you need to know about DSP audio latency, pitch tracking, hardware AEC, and lossless recording storage.",
+                text = "Technical reference covering real-time DSP latency, hardware echo cancellation, pitch detection, and lossless WAV recording.",
                 color = colors.textSecondary,
                 fontSize = 12.sp,
-                lineHeight = 17.sp
+                lineHeight = 18.sp
             )
         }
 
@@ -137,14 +148,16 @@ fun FaqScreen(
         faqList.forEachIndexed { index, item ->
             val isExpanded = expandedIndices.contains(index)
             val shape = RoundedCornerShape(StudioTokens.RadiusContainer)
+            val itemNumber = (index + 1).toString().padStart(2, '0')
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(shape)
-                    .background(colors.surfaceContainerLow)
+                    .background(if (isExpanded) colors.surfaceContainer else colors.surfaceContainerLow)
                     .border(
                         1.dp,
-                        if (isExpanded) colors.accentPrimary.copy(alpha = 0.55f) else colors.outlineVariant,
+                        if (isExpanded) colors.accentPrimary.copy(alpha = 0.6f) else colors.outlineVariant,
                         shape
                     )
                     .clickable {
@@ -154,63 +167,77 @@ fun FaqScreen(
                             expandedIndices + index
                         }
                     }
-                    .padding(StudioTokens.SpaceMD)
+                    .padding(StudioTokens.SpaceLG)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(StudioTokens.SpaceSM)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.Top
                     ) {
-                        Row(
-                            modifier = Modifier.weight(1f).padding(end = StudioTokens.SpaceSM),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(StudioTokens.SpaceSM)
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = StudioTokens.SpaceMD),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text(text = item.icon, fontSize = 15.sp)
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(StudioTokens.SpaceSM)
+                            ) {
+                                Text(
+                                    text = itemNumber,
+                                    color = colors.accentPrimary,
+                                    fontSize = 10.sp,
+                                    fontFamily = FontFamily.Monospace,
+                                    fontWeight = FontWeight.Bold,
+                                    style = StudioTokens.TelemetryValueStyle
+                                )
                                 Text(
                                     text = item.category,
                                     color = colors.outline,
-                                    fontSize = 9.sp,
+                                    fontSize = 10.sp,
                                     fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    text = item.question,
-                                    color = colors.textPrimary,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    lineHeight = 17.sp
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.6.sp
                                 )
                             }
+                            Text(
+                                text = item.question,
+                                color = colors.textPrimary,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                lineHeight = 19.sp
+                            )
                         }
 
-                        Text(
-                            text = if (isExpanded) "▲" else "▼",
-                            color = colors.accentPrimary,
-                            fontSize = 12.sp
+                        StudioBadge(
+                            text = if (isExpanded) "HIDE" else "READ",
+                            containerColor = if (isExpanded) colors.accentPrimary.copy(alpha = 0.14f) else colors.surfaceContainerHigh,
+                            contentColor = if (isExpanded) colors.accentPrimary else colors.textSecondary,
+                            borderColor = if (isExpanded) colors.accentPrimary.copy(alpha = 0.35f) else colors.outlineVariant
                         )
                     }
 
                     AnimatedVisibility(
                         visible = isExpanded,
-                        enter = fadeIn(),
-                        exit = fadeOut()
+                        enter = expandVertically() + fadeIn(),
+                        exit = shrinkVertically() + fadeOut()
                     ) {
                         Column {
+                            Spacer(modifier = Modifier.height(StudioTokens.SpaceXS))
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(1.dp)
                                     .background(colors.outlineVariant)
                             )
-                            Spacer(modifier = Modifier.height(StudioTokens.SpaceSM))
+                            Spacer(modifier = Modifier.height(StudioTokens.SpaceMD))
                             Text(
                                 text = item.answer,
                                 color = colors.textSecondary,
-                                fontSize = 12.sp,
-                                lineHeight = 18.sp
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp
                             )
                         }
                     }
@@ -225,17 +252,23 @@ fun FaqScreen(
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(StudioTokens.SpaceMD)
+                verticalArrangement = Arrangement.spacedBy(StudioTokens.SpaceSM)
             ) {
                 Text(
-                    text = "Did not find what you were looking for?",
+                    text = "Need additional assistance?",
                     color = colors.textPrimary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
                 )
+                Text(
+                    text = "View direct contact information, project repository, and current release details.",
+                    color = colors.textSecondary,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp
+                )
+                Spacer(modifier = Modifier.height(StudioTokens.SpaceXS))
                 StudioButton(
-                    text = "GET IN TOUCH WITH THE STUDIO TEAM",
+                    text = "VIEW CONTACT DETAILS",
                     onClick = onNavigateToContact,
                     size = StudioButtonSize.LG,
                     variant = StudioButtonVariant.PRIMARY,

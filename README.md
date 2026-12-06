@@ -11,18 +11,48 @@
 
 ## Table of Contents
 
-1. [Why SingWithMe Exists — Our Unique Value Proposition](#why-singwithme-exists--our-unique-value-proposition)
-2. [What Makes SingWithMe Different from Existing Apps](#what-makes-singwithme-different-from-existing-apps)
-3. [Real-Time Digital Audio Workstation (DAW) & DSP Pipeline](#real-time-digital-audio-workstation-daw--dsp-pipeline)
-4. [All-in-One Studio Workspaces](#all-in-one-studio-workspaces)
-5. [Cross-Platform Targets & Kotlin Multiplatform Architecture](#cross-platform-targets--kotlin-multiplatform-architecture)
-6. [Repository Layout](#repository-layout)
-7. [Prerequisites & Installation Instructions](#prerequisites--installation-instructions)
-8. [How to Launch on Every Target](#how-to-launch-on-every-target)
-9. [How to Try Key Features (Judge Walkthrough)](#how-to-try-key-features-judge-walkthrough)
-10. [Running Automated Tests](#running-automated-tests)
-11. [KotlinConf 2027 KMP Contest Checklist](#kotlinconf-2027-kmp-contest-checklist)
-12. [License](#license)
+1. [App Screenshots](#app-screenshots)
+2. [Demo Video](#demo-video)
+3. [Why SingWithMe Exists — Our Unique Value Proposition](#why-singwithme-exists--our-unique-value-proposition)
+4. [What Makes SingWithMe Different from Existing Apps](#what-makes-singwithme-different-from-existing-apps)
+5. [Real-Time Digital Audio Workstation (DAW) & DSP Pipeline](#real-time-digital-audio-workstation-daw--dsp-pipeline)
+6. [All-in-One Studio Workspaces](#all-in-one-studio-workspaces)
+7. [Cross-Platform Targets & Kotlin Multiplatform Architecture](#cross-platform-targets--kotlin-multiplatform-architecture)
+8. [Repository Layout](#repository-layout)
+9. [Prerequisites & Installation Instructions](#prerequisites--installation-instructions)
+10. [How to Launch on Every Target](#how-to-launch-on-every-target)
+11. [How to Try Key Features (Judge Walkthrough)](#how-to-try-key-features-judge-walkthrough)
+12. [Running Automated Tests](#running-automated-tests)
+13. [KotlinConf 2027 KMP Contest Checklist](#kotlinconf-2027-kmp-contest-checklist)
+14. [License](#license)
+
+---
+
+## App Screenshots
+
+| 1. Splash Screen | 2. Studio Page | 3. Tracks Page |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/01_splash_screen.jpg"><img src="docs/screenshots/01_splash_screen.jpg" width="240" alt="SingWithMe Splash Screen" /></a> | <a href="docs/screenshots/02_studio_page.jpg"><img src="docs/screenshots/02_studio_page.jpg" width="240" alt="SingWithMe Studio Page" /></a> | <a href="docs/screenshots/03_tracks_page.jpg"><img src="docs/screenshots/03_tracks_page.jpg" width="240" alt="SingWithMe Tracks Page" /></a> |
+| *Pro Studio Launch & Readiness Status* | *Live Mic DSP Console, Routing, AutoTune & 12-Band EQ* | *7-Channel StemDeck Mixer, Lyrics & Key/Tempo Tools* |
+
+| 4. Trainer Page | 5. Records Page | 6. Settings Page |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/04_trainer_page.jpg"><img src="docs/screenshots/04_trainer_page.jpg" width="240" alt="SingWithMe Trainer Page" /></a> | <a href="docs/screenshots/05_records_page.jpg"><img src="docs/screenshots/05_records_page.jpg" width="240" alt="SingWithMe Records Page" /></a> | <a href="docs/screenshots/06_settings_page.jpg"><img src="docs/screenshots/06_settings_page.jpg" width="240" alt="SingWithMe Settings Page" /></a> |
+| *Real-Time YIN Pitch Monitor, Range Analyzer & Sargam Drills* | *Dry/Wet Multi-Track Recorder & Post-Production DSP* | *Theme Toggle, WAV Storage, Hardware AEC & Audio Engine* |
+
+---
+
+## Demo Video
+
+Watch the full screen-recorded walkthrough of **SingWithMe** demonstrating the Splash Screen, Studio DSP Console, Tracks & 7-Channel StemDeck, Vocal Trainer & Sargam Riyaaz, Multi-Track Records, and Settings:
+
+<p align="center">
+  <video src="docs/media/Screen_Recording_20261206_162733_SingWithMe.mp4" controls width="320" poster="docs/screenshots/01_splash_screen.jpg">
+    <a href="docs/media/Screen_Recording_20261206_162733_SingWithMe.mp4">Watch Demo Video (Screen_Recording_20261206_162733_SingWithMe.mp4)</a>
+  </video>
+</p>
+
+* **Watch / Review Demo Recording:** [`docs/media/Screen_Recording_20261206_162733_SingWithMe.mp4`](docs/media/Screen_Recording_20261206_162733_SingWithMe.mp4)
 
 ---
 
@@ -184,6 +214,9 @@ SingWithMe/
 │   ├── webApp/                          # Kotlin/JS & WasmJS web entry point
 │   └── iosApp/                          # Xcode SwiftUI host project
 ├── server/                              # Ktor Netty companion API server (:server)
+├── docs/
+│   ├── screenshots/                     # App UI screenshots (Splash, Studio, Tracks, Trainer, Records, Settings)
+│   └── media/                           # Screen recording demo walkthrough (MP4)
 ├── LICENSE                              # Apache License 2.0
 ├── ESSAY.md                             # KotlinConf KMP Contest submission essay
 └── README.md
@@ -198,7 +231,7 @@ To build and evaluate SingWithMe from source:
 1. **JDK 17 or JDK 21** (required for Gradle 8/9 & Kotlin `2.4.21` / AGP `9.1.1`).
 2. **Git** to clone the repository:
    ```bash
-   git clone <YOUR_GITHUB_REPO_URL>
+   git clone https://github.com/Priyanshu-Ghosh-unplugged/SingWithMe.git
    cd SingWithMe
    ```
 3. **Android SDK (optional, only for Android target):**
@@ -304,7 +337,7 @@ This repository is structured for the [Kotlin Multiplatform Contest (KotlinConf 
 * [x] **Open-Source License:** Documented in [`LICENSE`](LICENSE) (Apache License 2.0).
 * [x] **Comprehensive Documentation:** Detailed product overview, architecture, build/run instructions for all targets, and feature walkthrough in [`README.md`](README.md), plus KDoc across public APIs.
 * [x] **Contest Essay:** Draft prepared in [`ESSAY.md`](ESSAY.md) (fill in personal academic background & hobbies before final form submission).
-* [ ] **Optional Screencast (Recommended):** Record a 3–5 minute demo video showing live mic DSP, StemDeck 7-stem isolation, Sargam Trainer, and multi-target execution.
+* [x] **Demo Screencast & Screenshots:** Added all 6 app screenshots and the walkthrough video (`docs/media/Screen_Recording_20261206_162733_SingWithMe.mp4`) in [App Screenshots](#app-screenshots) and [Demo Video](#demo-video).
 
 ---
 
